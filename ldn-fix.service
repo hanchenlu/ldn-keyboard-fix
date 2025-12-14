@@ -1,0 +1,18 @@
+[Unit]
+Description=LDN Keyboard Freeze Fix
+
+[Service]
+Type=simple
+
+# 1. Tell Python where to find the Homebrew C-library
+Environment="LD_LIBRARY_PATH=/home/linuxbrew/.linuxbrew/lib"
+
+# 2. Run using the VENV python (automatically finds the 'hid' package)
+#    -u forces unbuffered output so you can see logs
+ExecStart=%h/.local/share/ldn-fix/venv/bin/python3 -u %h/.local/share/ldn-fix/ldn_daemon.py
+
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=default.target
