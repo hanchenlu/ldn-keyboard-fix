@@ -13,11 +13,7 @@ Because Linux drivers do not bind to this specific interface, the USB buffer fil
 
 ## Prerequisites
 
-1.  **Install `hidapi` (System Library):**
-    * **Bazzite / SteamOS:** `brew install hidapi` (Recommended) or `rpm-ostree install hidapi`.
-    * **Arch:** `sudo pacman -S hidapi`
-    * **Ubuntu/Debian:** `sudo apt install libhidapi-hidraw0`
-    * **Fedora:** `sudo dnf install hidapi`
+1.  **Install `hidapi` (System Library):** Since I'm on Bazzite, I used Homebrew and installed via `brew install hidapi`. The provided service assumes the library was installed with Homebrew as well.
 
 2.  **Find your Vendor (VID) and Product (PID) IDs:**
     Run `lsusb` in a terminal. Look for a line like:
